@@ -1,5 +1,17 @@
 allowBuilds:
   esbuild: true
+  # Ships prebuilt binaries, so its install script is not needed.
+  fs-ext-extra-prebuilt: false
   msw: true
 patchedDependencies:
-  '@wordpress/env@10.37.0': patches/@wordpress__env@10.37.0.patch
+  '@wordpress/env@12.4.1': patches/@wordpress__env@12.4.1.patch
+overrides:
+  # wp-env still asks for rimraf 5, whose glob and minimatch get no more fixes. Can go once wp-env takes rimraf 6.
+  '@wordpress/env>rimraf': ^6.1.5
+  # Playground pins express 4.22.2, which holds qs below 6.16. Can go once it takes 4.22.3 or newer.
+  '@wp-playground/cli>express': ^4.22.3
+  # Playground pins ws 8.23.2, fixed in 8.23.4. Can go once it takes 8.23.4 or newer.
+  '@php-wasm/node>ws': ^8.23.4
+  '@php-wasm/xdebug-bridge>ws': ^8.23.4
+  # The components package holds uuid 9. Can go once its version here asks for uuid 11.1.1 or newer.
+  '@wordpress/components>uuid': ^11.1.1
