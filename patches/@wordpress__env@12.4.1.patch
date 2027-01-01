@@ -1,8 +1,8 @@
-diff --git a/lib/init-config.js b/lib/init-config.js
-index 9c6885d5f9a0aa6cdd81e09751a93c852026a9ec..909b9de8b35f07f6e406ce27dab4c23296406d4a 100644
---- a/lib/init-config.js
-+++ b/lib/init-config.js
-@@ -268,7 +268,7 @@ RUN rm /tmp/composer-setup.php`;
+diff --git a/lib/runtime/docker/docker-config.js b/lib/runtime/docker/docker-config.js
+index c7859fb..a4f0fc2 100644
+--- a/lib/runtime/docker/docker-config.js
++++ b/lib/runtime/docker/docker-config.js
+@@ -245,7 +245,7 @@ RUN rm /tmp/composer-setup.php`;
  	dockerFileContent += `
  USER $HOST_UID:$HOST_GID
  ENV PATH="\${PATH}:/home/$HOST_USERNAME/.composer/vendor/bin"
